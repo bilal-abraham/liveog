@@ -236,47 +236,17 @@
   .ways p { margin: 0; color: var(--ink2); max-width: 440px; }
   .ways .note { margin-top: 16px; }
   /* Connect your agent: copies a prompt the agent follows to add liveog, then set things up.
-     Square like the command boxes; a soft rainbow glow along its bottom edge only */
-  .connect { position: relative; display: inline-flex; align-items: center; gap: 12px; height: 44px; padding: 0 14px; align-self: flex-start;
-    background: var(--code); border: 1px solid var(--line); color: var(--ink); font: 500 13.5px/1 var(--sans); cursor: pointer; }
+     Styled like the command boxes: the same type, grey icons, and the spinning rainbow outline */
+  .connect { position: relative; display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 13px 0 14px; align-self: flex-start;
+    background: var(--code); border: 1px solid var(--line); color: var(--ink); font: 400 13.5px/1 var(--mono); white-space: nowrap; cursor: pointer; }
+  .connect.glow { border-color: transparent; background: linear-gradient(var(--code), var(--code)) padding-box,
+    conic-gradient(from var(--a), #ff5f6d, #ffc371, #47e891, #3fa9f5, #a46bff, #ff5f6d) border-box; }
   .ways .connect { margin-top: 24px; }
-  /* the glow stays inside the box: four soft pools of colour, each about half the button high,
-     fading in and out on its own slow rhythm and drifting a little, so sometimes one corner
-     glows, sometimes another patch; quiet, never a line */
-  @property --a1 { syntax: "<number>"; inherits: false; initial-value: .9; }
-  @property --a2 { syntax: "<number>"; inherits: false; initial-value: .2; }
-  @property --a3 { syntax: "<number>"; inherits: false; initial-value: .6; }
-  @property --a4 { syntax: "<number>"; inherits: false; initial-value: .1; }
-  @property --x1 { syntax: "<percentage>"; inherits: false; initial-value: 4%; }
-  @property --x2 { syntax: "<percentage>"; inherits: false; initial-value: 34%; }
-  @property --x3 { syntax: "<percentage>"; inherits: false; initial-value: 66%; }
-  @property --x4 { syntax: "<percentage>"; inherits: false; initial-value: 96%; }
-  .connect { overflow: hidden; isolation: isolate; --ga: .55; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .connect { --ga: .52; } }
-  :root[data-theme="dark"] .connect { --ga: .52; }
-  .connect::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; filter: blur(8px);
-    background: radial-gradient(30% 58% at var(--x1) 100%, rgb(255 95 109 / calc(var(--ga) * var(--a1))), transparent),
-      radial-gradient(30% 52% at var(--x2) 100%, rgb(71 232 145 / calc(var(--ga) * var(--a2) * .8)), transparent),
-      radial-gradient(30% 56% at var(--x3) 100%, rgb(63 169 245 / calc(var(--ga) * var(--a3))), transparent),
-      radial-gradient(30% 60% at var(--x4) 100%, rgb(164 107 255 / calc(var(--ga) * var(--a4))), transparent);
-    animation: pool1 11s ease-in-out infinite alternate, pool2 13s ease-in-out infinite alternate,
-      pool3 9s ease-in-out infinite alternate, pool4 15s ease-in-out infinite alternate; }
-  @keyframes pool1 { 0% { --a1: .9; --x1: 4%; } 45% { --a1: .15; --x1: 14%; } 100% { --a1: .7; --x1: 8%; } }
-  @keyframes pool2 { 0% { --a2: .2; --x2: 34%; } 55% { --a2: .85; --x2: 26%; } 100% { --a2: .3; --x2: 40%; } }
-  @keyframes pool3 { 0% { --a3: .6; --x3: 66%; } 40% { --a3: .1; --x3: 58%; } 100% { --a3: .9; --x3: 72%; } }
-  @keyframes pool4 { 0% { --a4: .1; --x4: 96%; } 60% { --a4: .8; --x4: 88%; } 100% { --a4: .25; --x4: 94%; } }
   .connect > svg { width: 15px; height: 15px; color: var(--mute); flex: none; }
-  .connect:hover > svg { color: var(--ink); }
   .connect .ok, .connect.done .copy { display: none; } .connect.done .ok { display: block; color: var(--ink); }
   .connect .ag { display: flex; align-items: center; gap: 8px; }
-  .connect .ag i { width: 15px; height: 15px; background: currentColor; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+  .connect .ag i { width: 15px; height: 15px; background: var(--mute); -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
   @media (max-width: 480px) { .ctas .connect .ag { display: none; } }
-  /* phones: the two Get started boxes run full width, copy icon at the right edge */
-  @media (max-width: 560px) {
-    .ways > div > .cmd, .ways > div > .connect { align-self: stretch; }
-    .ways .cmd code { flex: 1; }
-    .ways .connect > .copy, .ways .connect > .ok { margin-left: auto; }
-  }
   .ways .cmd { margin-top: 24px; align-self: flex-start; }
   .code { position: relative; margin-top: 16px; background: var(--code); border: 1px solid var(--line); }
   .code pre { margin: 0; padding: 16px 56px 16px 18px; overflow-x: auto; font: 400 13px/1.7 var(--mono); }
@@ -362,7 +332,7 @@
     .ctas .cmd { gap: 4px; height: 40px; padding: 0 2px 0 10px; font-size: 11.5px; min-width: 0; }
     .ctas .cmd > svg { display: none; }
     .ctas .cp { width: 28px; height: 28px; }
-    .ctas .connect { height: 40px; padding: 0 10px; gap: 8px; font-size: 12.5px; flex: none; }
+    .ctas .connect { height: 40px; padding: 0 8px 0 10px; gap: 6px; font-size: 11.5px; flex: none; }
     .fin { padding: 72px 16px 28px; }
     .foot { gap: 18px; margin-top: 32px; }
     .bento { grid-template-columns: 1fr; grid-auto-rows: 400px; margin-bottom: 72px; }
@@ -405,7 +375,7 @@
       <p class="lede" data-rise style="--d:.12s">Link previews that show what’s happening now.</p>
       <div class="ctas" data-rise style="--d:.24s">
         <div class="cmd rtext"><svg><use href="#i-box"/></svg><code>npm i liveog</code><button class="cp" aria-label="Copy"><svg class="copy"><use href="#i-copy"/></svg><svg class="ok"><use href="#i-ok"/></svg></button></div>
-        <button class="connect" type="button" data-copy="Add the liveog MCP server so you can set up link previews for me. It runs on this computer with the command `npx -y liveog mcp` and needs no sign-in. Run `npx liveog mcp add`, or add it to the app you are running in using https://bilal-abraham.github.io/liveog/agents.md. If you need a restart before its tools appear, tell me. Then look at this project, suggest what each link people share should show, and let me pick before you change anything."><span class="ag" aria-hidden="true"><i style="--m:url(logos/claude.svg)"></i><i style="--m:url(logos/codex-mask.png)"></i><i style="--m:url(logos/cursor.svg)"></i></span><span>Connect your agent</span><svg class="copy"><use href="#i-copy"/></svg><svg class="ok"><use href="#i-ok"/></svg></button>
+        <button class="connect glow" type="button" data-copy="Add the liveog MCP server so you can set up link previews for me. It runs on this computer with the command `npx -y liveog mcp` and needs no sign-in. Run `npx liveog mcp add`, or add it to the app you are running in using https://bilal-abraham.github.io/liveog/agents.md. If you need a restart before its tools appear, tell me. Then look at this project, suggest what each link people share should show, and let me pick before you change anything."><span class="ag" aria-hidden="true"><i style="--m:url(logos/claude.svg)"></i><i style="--m:url(logos/codex-mask.png)"></i><i style="--m:url(logos/cursor.svg)"></i></span><span>connect your agent</span><svg class="copy"><use href="#i-copy"/></svg><svg class="ok"><use href="#i-ok"/></svg></button>
       </div>
     </div>
     <!-- "Working with" comes back with more names -->
@@ -459,7 +429,7 @@
       </div>
       <div>
         <h3>Or let your agent do it</h3>
-        <button class="connect" type="button" data-copy="Add the liveog MCP server so you can set up link previews for me. It runs on this computer with the command `npx -y liveog mcp` and needs no sign-in. Run `npx liveog mcp add`, or add it to the app you are running in using https://bilal-abraham.github.io/liveog/agents.md. If you need a restart before its tools appear, tell me. Then look at this project, suggest what each link people share should show, and let me pick before you change anything."><span class="ag" aria-hidden="true"><i style="--m:url(logos/claude.svg)"></i><i style="--m:url(logos/codex-mask.png)"></i><i style="--m:url(logos/cursor.svg)"></i></span><span>Connect your agent</span><svg class="copy"><use href="#i-copy"/></svg><svg class="ok"><use href="#i-ok"/></svg></button>
+        <button class="connect glow" type="button" data-copy="Add the liveog MCP server so you can set up link previews for me. It runs on this computer with the command `npx -y liveog mcp` and needs no sign-in. Run `npx liveog mcp add`, or add it to the app you are running in using https://bilal-abraham.github.io/liveog/agents.md. If you need a restart before its tools appear, tell me. Then look at this project, suggest what each link people share should show, and let me pick before you change anything."><span class="ag" aria-hidden="true"><i style="--m:url(logos/claude.svg)"></i><i style="--m:url(logos/codex-mask.png)"></i><i style="--m:url(logos/cursor.svg)"></i></span><span>connect your agent</span><svg class="copy"><use href="#i-copy"/></svg><svg class="ok"><use href="#i-ok"/></svg></button>
         <div class="works">
           <p class="label wl">Also works with</p>
           <div class="apps"><div class="icons stack"><span class="chip full" style="--bg:#FFFFFF" tabindex="0" data-tip="Hermes Agent"><img src="logos/hermes.png" alt="Hermes Agent" width="34" height="34" loading="lazy"></span><span class="chip" style="--bg:#ffffff" tabindex="0" data-tip="OpenCode"><img src="logos/opencode.svg" alt="OpenCode" width="34" height="34" loading="lazy"></span><span class="chip" style="--bg:#ffffff" tabindex="0" data-tip="Devin (Cognition)"><img src="logos/devin.svg" alt="Devin" width="34" height="34" loading="lazy"></span><span class="chip full inv" style="--bg:#ffffff" tabindex="0" data-tip="Factory"><img src="logos/factory.svg" alt="Factory" width="34" height="34" loading="lazy"></span><span class="chip" style="--bg:#ffffff" tabindex="0" data-tip="Kimi Code"><img src="logos/kimi-k.png" alt="Kimi Code" width="34" height="34" loading="lazy"></span><span class="chip" style="--bg:#ffffff" tabindex="0" data-tip="Muse Code"><img src="logos/muse-mono.svg" alt="Muse Code" width="34" height="34" loading="lazy"></span><span class="chip vs" style="--bg:#ffffff" tabindex="0" data-tip="VS Code"><img src="logos/vscode-mono.png" alt="VS Code" width="34" height="34" loading="lazy"></span><span class="chip etc" style="--bg:#ffffff" tabindex="0" data-tip="And most other agent apps"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4.5" cy="10" r="1.9"/><circle cx="10" cy="10" r="1.9"/><circle cx="15.5" cy="10" r="1.9"/></svg></span></div></div>
